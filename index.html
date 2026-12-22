@@ -1,0 +1,15 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Echo-Test</title><style>
+html,body{margin:0;height:100%;background:#111;color:#eee;font:26px/1.35 sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:6px solid #e33;box-sizing:border-box;text-align:center}
+#big{font-size:60px;font-weight:700}#ua{font-size:15px;color:#aaa;max-width:90%}button{font-size:28px;padding:14px 32px}
+</style></head><body><div id="big">Echo-Test</div><div id="mass"></div><div id="tap">Berührungen: 0</div><div id="zeit"></div><div id="wach"></div><button id="fs">Vollbild</button><div id="ua"></div>
+<script>
+var n=0,t0=Date.now();function $(i){return document.getElementById(i)}
+function upd(){$('mass').textContent='Bild: '+innerWidth+' x '+innerHeight+', Dichte '+devicePixelRatio+', Vollbild: '+(document.fullscreenElement?'ja':'nein')}
+$('ua').textContent=navigator.userAgent;upd();addEventListener('resize',upd);document.addEventListener('fullscreenchange',upd);
+document.body.addEventListener('pointerdown',function(){$('tap').textContent='Berührungen: '+(++n)});
+setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);$('zeit').textContent='Läuft seit '+Math.floor(s/60)+' min '+s%60+' s'},1000);
+function wach(){if(!navigator.wakeLock){$('wach').textContent='Wachhalten: nicht vorhanden';return}navigator.wakeLock.request('screen').then(function(){$('wach').textContent='Wachhalten: ja'},function(e){$('wach').textContent='Wachhalten: nein ('+e.name+')'})}
+wach();$('fs').onclick=function(){wach();try{var p=document.documentElement.requestFullscreen();if(p)p.catch(function(e){$('mass').textContent='Vollbild-Fehler: '+e.name})}catch(e){$('mass').textContent='Vollbild fehlt'}};
+</script></body></html>
